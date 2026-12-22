@@ -1,11 +1,18 @@
 class AiEnvOptimizer < Formula
   desc "macOS health and maintenance CLI for AI coding environments"
   homepage "https://github.com/nyldn/ai-env-optimizer"
-  url "https://github.com/nyldn/ai-env-optimizer/releases/download/v0.5.0/ai-env-optimizer-0.5.0.tar.gz"
-  sha256 "f829c5cac8e2165e6786763564b157a4a9c58af317c5ad66d67f7339aedcfaed"
+  url "https://github.com/nyldn/ai-env-optimizer/releases/download/v0.6.0/ai-env-optimizer-0.6.0.tar.gz"
+  sha256 "21ae70bf637ccf305534f2d03cacfeb150a8f7fdaaea39b0dd30752ac570e37e"
   license "MIT"
 
   depends_on macos: :ventura
+
+  # Mole has prebuilt packages only for these Macs. Elsewhere it would compile Go first.
+  on_sequoia :or_newer do
+    on_arm do
+      depends_on "mole" => :recommended
+    end
+  end
 
   def install
     # macOS Ruby is the supported runtime. Homebrew Ruby has no Intel bottle and takes hours to build.
