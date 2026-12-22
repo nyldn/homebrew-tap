@@ -6,12 +6,12 @@ class AiEnvOptimizer < Formula
   license "MIT"
 
   depends_on macos: :ventura
-  depends_on "ruby"
 
   def install
+    # macOS Ruby is the supported runtime. Homebrew Ruby has no Intel bottle and takes hours to build.
     inreplace "bin/ai-env-optimizer",
               "#!/usr/bin/env ruby",
-              "#!#{formula_opt_bin("ruby")}/ruby"
+              "#!/usr/bin/ruby"
     bin.install "bin/ai-env-optimizer"
     bin.install_symlink "ai-env-optimizer" => "ai-optimizer"
     lib.install "lib/ai_optimizer.rb", "lib/ai_optimizer"
