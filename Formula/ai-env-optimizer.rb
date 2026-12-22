@@ -1,8 +1,8 @@
 class AiEnvOptimizer < Formula
   desc "macOS health and maintenance CLI for AI coding environments"
   homepage "https://github.com/nyldn/ai-env-optimizer"
-  url "https://github.com/nyldn/ai-env-optimizer/releases/download/v0.4.0/ai-env-optimizer-0.4.0.tar.gz"
-  sha256 "349b982eda0a03fd27ab4851c2dc014bcc82f23235f84564ed227e98b9913bef"
+  url "https://github.com/nyldn/ai-env-optimizer/releases/download/v0.5.0/ai-env-optimizer-0.5.0.tar.gz"
+  sha256 "f829c5cac8e2165e6786763564b157a4a9c58af317c5ad66d67f7339aedcfaed"
   license "MIT"
 
   depends_on macos: :ventura
